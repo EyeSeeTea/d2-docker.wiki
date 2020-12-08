@@ -39,16 +39,24 @@ External dependencies:
     **NOTE:** Please ensure that while installing, the checkbox asking for adding Python to PATH is checked
 - Install Docker Desktop: ​ https://docs.docker.com/docker-for-windows/install
 - Configure Docker Desktop to give more memory to instance: _Settings​ -> Advanced​ -> Memory​_: 6400 Mb (modify to meet your needs).
-         
-    **NOTE:​** If your computer has more than 2 CPUs, we encourage you to increase the CPUs to 4, making DHIS2 dockers run more softly.
+
+![imagen](https://user-images.githubusercontent.com/15218936/101506066-4b2b0700-3975-11eb-8bb1-84bf6d0b5ca5.png)
+
+**NOTE**:​ If your computer has more than 2 CPUs, we encourage you to increase the CPUs to 4, making DHIS2 dockers run more softly.
 
 ### MacOS X
 
-Install ​ Docker Desktop​ .
+Install [Docker Desktop](https://hub.docker.com/editions/community/docker-ce-desktop-mac).
+
+![imagen](https://user-images.githubusercontent.com/15218936/101506571-d4dad480-3975-11eb-9311-2c3cc85148eb.png)
 
 Once installed, go to Docker Notification icon, option _Preferences​_, tab _File Sharing_​ and add the directory _/usr/local/lib_:
 
+![imagen](https://user-images.githubusercontent.com/15218936/101506689-f3d96680-3975-11eb-9bcb-9ad869c6f3a8.png)
+
 Within tab _​Advanced_, increase the resources to fit your Dhis2 instance requirements:
+
+![imagen](https://user-images.githubusercontent.com/15218936/101506796-15d2e900-3976-11eb-96ac-9fdfced72cfa.png)
 
 Now, open a shell terminal. You should be an admin user to proceed. First, make sure your user can write in _/usr/local_​, brew needs write-access to the directory:
 
@@ -57,6 +65,7 @@ Now, open a shell terminal. You should be an admin user to proceed. First, make 
 And finally, install _python3_​ using _brew_​:
 
 `$ brew install python3`
+
 `$ brew postinstall python3`
 
 **Important**:​ Once installed, you should run all _d2-docker​_ commands as root, so either start a root session (i.e. _sudo su-_), or prefix all _d2-docker​_ commands with ​**sudo**​.
