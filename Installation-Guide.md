@@ -7,14 +7,14 @@
 
   * [MAINTAINING d2-docker](#maintaining-d2-docker)
 
-    * Setup: create the base images
-    * Make an instance backup
-    * Backup: export and import to/from a single file
-    * Clone one instance
-    * Modify and commit changes
-    * Alter DHIS2 databases
-    * Upgrade a DHIS2 instance in the docker
-    * Cleaning-up
+    * [Setup: create the base images](#setup-create-the-base-images)
+    * [Make an instance backup](#make-an-instance-backup)
+    * [Backup: export and import to/from a single file](#backup-export-and-import-tofrom-a-single-file)
+    * [Clone one instance](#clone-one-instance)
+    * [Modify and commit changes](#modify-and-commit-changes)
+    * [Alter DHIS2 databases](#alter-dhis2-databases)
+    * [Upgrade a DHIS2 instance in the docker](#upgrade-a-dhis2-instance-in-the-docker)
+    * [Cleaning-up](#cleaning-up)
 
 
 ## PREPARING A DOCKER HUB ORGANIZATION
