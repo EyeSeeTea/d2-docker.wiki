@@ -1,5 +1,4 @@
-- **INSTALLATION GUIDE**
- 
+
   * [ABOUT d2-docker](#about-d2-docker)
  
   * [TECHNICAL REQUIREMENTS](#technical-requirements)
@@ -7,25 +6,7 @@
     * [Windows 10](#windows-10)
     * [MacOS X 5](#macos-x)
 
-  * PREPARING A DOCKER HUB ORGANIZATION
-
-  * INSTALLING d2-docker
-
-  * COMMAND SYNTAX
-
-  * MAINTAINING d2-docker
-    * Setup: create the base images
-    * Make an instance backup
-    * Backup: export and import to/from a single file
-    * Clone one instance
-    * Modify and commit changes
-    * Alter DHIS2 databases
-    * Upgrade a DHIS2 instance in the docker
-    * Cleaning-up
-
-* Enduser guide
-
-
+ 
 ## ABOUT d2-docker
 
 _D2-docker_ is a wrapper over _docker_ and _docker-compose_ that manages DHIS2 server instances from the command-line. D2-docker is implemented in Python 3 and provides both an executable and a Python module to extend from.
