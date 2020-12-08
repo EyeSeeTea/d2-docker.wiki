@@ -1,1 +1,3 @@
-Welcome to the d2-docker wiki!
+* Installation guide
+* End user guide
+
