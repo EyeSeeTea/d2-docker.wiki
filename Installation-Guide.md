@@ -243,6 +243,6 @@ Remove all dangling images (the temporal images that have <none> on its name/tag
 
 `$ docker image prune`
 
-**[WARNING: Dangerous operation]**​ This command deletes all stopped containers, networks, volumes, images and cache. Note, that any ​ dhis2-data​ image will be also deleted whether the instance is running or nor (as the data container is not running), so make sure it’s pushed to the hub if you want to keep the data.
+**[WARNING: Dangerous operation]** This command deletes all stopped containers, networks, volumes, images and cache. Note, that any ​ dhis2-data​ image will be also deleted whether the instance is running or nor (as the data container is not running), so make sure it’s pushed to the hub if you want to keep the data.
 
 `$ docker system prune -a --volumes`
