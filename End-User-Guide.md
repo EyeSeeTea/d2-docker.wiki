@@ -220,6 +220,6 @@ Remove all dangling images (the temporal images that have <none> on its name/tag
 
 `$ docker image prune`
 
-**[WARNING: Dangerous operation]**​ To delete all stopped containers, networks, volumes, images and cache:
+**[WARNING: Dangerous operation]** To delete all stopped containers, networks, volumes, images and cache:
 
 `$ docker system prune -a --volumes`
