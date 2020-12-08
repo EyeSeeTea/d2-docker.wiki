@@ -2,9 +2,11 @@
 
 * [TYPICAL EXAMPLES](#typical-examples)
 
-    * [Start a DHIS2 instance from Docker Hub (network needed)](#setup-create-the-base-images)
-    * [Start a DHIS2 instance from a file (no network needed)](#make-an-instance-backup)
-    * [Cleaning-up](#backup-export-and-import-tofrom-a-single-file)
+    * [Start a DHIS2 instance from Docker Hub (network needed)](#start-a-dhis2-instance-from-docker-hub-network-needed)
+    * [Start a DHIS2 instance from a file (no network needed)](#start-a-dhis2-instance-from-a-file-no-network-needed)
+    * [Create a copy of a docker](#create-a-copy-of-a-docker)
+    * [Upgrading the DHIS2 version](#upgrading-the-dhis2-version)
+    * [Cleaning-up](#cleaning-up)
 
 
 ## COMMANDS SYNTAX
