@@ -52,3 +52,9 @@ d2-docker start docker.eyeseetea.com/widp/dhis2-data:2.34-WIDP-DEV --pull
 ```
 d2-docker commit docker.eyeseetea.com/widp/dhis2-data:2.34-WIDP-DEV
 ```
+
+### Make a personal copy of the docker
+
+```
+d2-docker copy docker.eyeseetea.com/widp/dhis2-data:2.34-WIDP-DEV docker.eyeseetea.com/widp/dhis2-data:2.34-copy-name
+```
