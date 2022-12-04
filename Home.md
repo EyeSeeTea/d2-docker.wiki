@@ -44,6 +44,8 @@ External dependencies:
 
 **NOTE**:​ If your computer has more than 2 CPUs, we encourage you to increase the CPUs to 4, making DHIS2 dockers run more softly.
 
+**NOTE 2**:​ If, when starting a the d2-docker instance, there is an error about instace name that couldn't be found, you must access the docker application settings and uncheck the "use v3 version of docker-compose", the 2nd version corrects that problem.
+
 ### MacOS X
 
 Install [Docker Desktop](https://hub.docker.com/editions/community/docker-ce-desktop-mac).
