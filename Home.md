@@ -4,7 +4,7 @@
   * [TECHNICAL REQUIREMENTS](#technical-requirements)
     * [Ubuntu 18.04](#ubuntu-1804)
     * [Windows 10](#windows-10)
-    * [MacOS X 5](#macos-x)
+    * [MacOS](#macos)
 
  
 ## ABOUT d2-docker
@@ -46,28 +46,69 @@ External dependencies:
 
 **NOTE 2**:​ If, when starting a the d2-docker instance, there is an error about instace name that couldn't be found, you must access the docker application settings and uncheck the "use v3 version of docker-compose", the 2nd version corrects that problem.
 
-### MacOS X
+### MacOS
 
-Install [Docker Desktop](https://hub.docker.com/editions/community/docker-ce-desktop-mac).
+Install [Docker Desktop](https://www.docker.com/). Choose the correct version for your MAC Chipset. At the moment of writing this document Docker Desktop version is 4.23.0
 
-![imagen](https://user-images.githubusercontent.com/15218936/101506571-d4dad480-3975-11eb-9311-2c3cc85148eb.png)
+<img width="1267" alt="Screenshot 2023-09-25 at 11 45 45 AM" src="https://github.com/EyeSeeTea/d2-docker/assets/3540353/becc8c5e-efbd-47b3-8132-6b42462db15e">
 
-Once installed, go to Docker Notification icon, option _Preferences​_, tab _File Sharing_​ and add the directory _/usr/local/lib_:
+In the Docker Desktop turn on the features:
 
-![imagen](https://user-images.githubusercontent.com/15218936/101506689-f3d96680-3975-11eb-9bcb-9ad869c6f3a8.png)
+* Use Rosetta for x86/amd64 emulation on Apple Silicon &
+* File Sharing implementations should remain VirtioFS to enable virtualization
 
-Within tab _​Advanced_, increase the resources to fit your Dhis2 instance requirements:
+<img width="1229" alt="Screenshot 2023-09-25 at 11 47 04 AM" src="https://github.com/EyeSeeTea/d2-docker/assets/3540353/91ab7fa4-6e8c-40c4-8c37-f40ffdb48850">
 
-![imagen](https://user-images.githubusercontent.com/15218936/101506796-15d2e900-3976-11eb-96ac-9fdfced72cfa.png)
+* Install python with homebrew
 
-Now, open a shell terminal. You should be an admin user to proceed. First, make sure your user can write in _/usr/local_​, brew needs write-access to the directory:
+`brew install python`
 
-`$ sudo chown -R $(whoami):admin /usr/local`
+`brew postinstall python`
 
-And finally, install _python3_​ using _brew_​:
+* Install pip with homebrew
+* Install pyenv and choose python version 3.9.16
 
-`$ brew install python3`
+_Ensure that the correct version of python is run when running root commands as we will use root permissions on some of the commands._
+_For example running:_
 
-`$ brew postinstall python3`
+`sudo pyenv global 3.9.16 `
 
-**Important**:​ Once installed, you should run all _d2-docker​_ commands as root, so either start a root session (i.e. _sudo su-_), or prefix all _d2-docker​_ commands with ​**sudo**​.
+* Clone repository of d2-docker `https://github.com/EyeSeeTea/d2-docker.git`
+* Install requests
+
+`pip install requests`
+
+**Modify local files to make the rest of the installation work**
+
+Modify the file src/d2_docker/docker-compose.yml to comment out the lines:
+- ${DHIS_CONF}:/config/override/dhis2/dhis.conf
+and
+- "${TOMCAT_SERVER}:/config/override/tomcat/server.xml"
+
+It should look like this:
+
+<img width="601" alt="Screenshot 2023-09-25 at 9 03 44 PM" src="https://github.com/EyeSeeTea/d2-docker/assets/3540353/40ac7a8a-e41f-408b-9845-1554290ac40e">
+
+* Modify the file src/d2_docker/config/dhis2-core-start.sh to add a true fallback to the lines that copy files in the function setup_tomcat()
+
+It should look like this:
+
+<img width="603" alt="Screenshot 2023-09-25 at 9 03 58 PM" src="https://github.com/EyeSeeTea/d2-docker/assets/3540353/cbe9ca42-b9d0-4073-b244-abb014774e5d">
+
+**Now the local environment should work. Start up a default empty image to test:**
+
+run
+
+`sudo python setup.py install `
+
+
+`sudo d2-docker create core docker.eyeseetea.com/eyeseetea/dhis2-core:2.37.9 --version=2.37.9 `
+
+`sudo d2-docker create data docker.eyeseetea.com/eyeseetea/dhis2-data:2.37.9-sierra`
+
+`sudo d2-docker start docker.eyeseetea.com/eyeseetea/dhis2-data:2.37.9-sierra`
+
+An DHIS2 instance should be available at [localhost:8080](http://localhost:8080/)
+
+_Note that if you will try to run an image that has capital letters, in the latest docker version you can not do it. So try to rename the image and follow the naming convention of the latest docker version._
+
